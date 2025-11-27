@@ -41,7 +41,9 @@ $ sum arrow(F) & = m arrow(a) $
 $ arrow(N_1) + arrow(N_2) + arrow(F_(т р 1)) + arrow(F_(т р 2)) + m arrow(g) & = m arrow(a) quad (1) $
 
 - $N_1$ и $F_(т р 1)$ - силы, действующие на мяч со стороны валика
+$ |F_(т р 1)| <= |N_1| mu_1 $
 - $N_2$ и $F_(т р 2)$ - силы, действующие на мяч со стороны пола
+$ |F_(т р 2)| = |N_2| mu_2 $
 - $m$ -- масса мяча
 - $arrow(g)$ -- ускорение свободного падения, $arrow(a)$ -- ускорение мяча
 
@@ -74,11 +76,12 @@ $
   cases(
     N_1 sin alpha + |arrow(F_(т р 1))|_x + |arrow(F_(т р 2))|_x & = m a_x quad & -"проекция на ось x",
     |arrow(F_(т р 1))|_y + |arrow(F_(т р 2))|_y & = m a_y & -"проекция на ось y",
-    N_2 - N_1 cos alpha + |arrow(F_(т р 1))|_z & = m 0 & -"проекция на ось z",
+    N_2 - N_1 cos alpha + |arrow(F_(т р 1))|_z - m g & = m 0 & -"проекция на ось z",
   )
 $
 
-$|F|_*$ -- проекция силы на ось $*$
+- $|F|_*$ -- проекция силы на ось $*$
+- $alpha$ -- угол между вертикалью и плоскостью через ось вращения дрибблера и центр мяча (обозначено на чертеже). Этот угол нам известен
 
 Сумма проекций сил на ось z равна нулю, так как проекций ускорения мяча на ось z равна нулю (мяч не движется вдоль оси z)
 
@@ -184,26 +187,97 @@ $
 
 Заметим, что в стационарном случае:
 
-_1)_ ускорение мяча $arrow(a)$ является центростремительным ускорением (иначе скорость мяча изменялась бы по модулю) и коллинеарно направлению на центр вращения робота
+- ускорение мяча $arrow(a)$ является центростремительным ускорением (иначе скорость мяча изменялась бы по модулю) и коллинеарно направлению на центр вращения робота
+$ arrow(a) = arrow(r) theta^2 $
+- $arrow(M_∥)=0$, так как угловая скорость вращения мяча не меняется по модулю
+$ sum arrow(M) = arrow(M_⊥) = arrow(theta) dot J omega $
+- $arrow(M_⊥)$ параллельна вертикальной оси, так как $theta$ совпадает с угловой скоростью вращения робота (иначе ось вращения мяча не была бы фиксированной относительно робота)
+$ |sum arrow(M)|_x = |sum arrow(M)|_y = 0 $
+$ |sum arrow(M)|_z = |arrow(M_⊥)| = |arrow(theta)|_z dot J omega $
 
-_2)_ $arrow(M_∥)=0$, так как угловая скорость вращения мяча не меняется по модулю
-
-_3)_ $arrow(M_⊥)$ параллельна вертикальной оси, так как $theta$ совпадает с угловой скоростью вращения робота (иначе ось вращения мяча не была бы фиксированной относительно робота)
-
+Применим для системы со страницы 4:
 $
-  cases(
-    text("1)") => arrow(a) = arrow(r) theta^2,
-    text("2), 3)") => sum arrow(M) = arrow(M_⊥) = theta dot J omega,
-    text("3)") => |sum arrow(M)|_x = |sum arrow(M)|_y = 0
-  )
-$
-
-$
-  3) => cases(
+  (3) => cases(
     |sum arrow(M)|_x & = - R_1_z F_1_y - R_2_z F_2_y & =0,
     |sum arrow(M)|_y & = R_1_z F_1_x - R_1_x F_1_z + R_2_z F_2_x & =0,
     |sum arrow(M)|_z & = R_1_x F_1_y,
+  ) =>
+$
+
+
+Имея эти уравнения, координатную форму для уравнения сил со стр. 2 получим условия корректности такого движения в "стационарном" случае.
+
+$
+  cases(
+    N_2 - N_1 cos alpha + F_1_z - m g & = 0,
+    R_1_z F_1_y + R_2_z F_2_y & =0,
+    R_1_z F_1_x - R_1_x F_1_z + R_2_z F_2_x & = 0,
+    ,
+    N_1 sin alpha + F_1_x + F_2_x & = m a_x,
+    F_1_y + F_2_y & = m a_y,
+    R_1_x F_1_y & = |sum arrow(M)|_z,
   )
 $
 
-Имея эти уравнения, координатную форму для уравнения сил со стр. 2 получим условия корректности такого движения в "стационарном" случае.
+$
+  cases(
+    mu_2 sqrt(F^2_2_x + F^2_2_y + 0^2) - N_1 cos alpha + F_1_z - m g & = 0,
+    R cos alpha dot F_1_y + R F_2_y & =0 & | :R,
+    R cos alpha dot F_1_x - (- R sin alpha) dot F_1_z + R F_2_x & = 0 & | :R,
+    ,
+    N_1 sin alpha + F_1_x + F_2_x & = m a_x,
+    F_1_y + F_2_y & = m a_y & | text("вычтем строку 2"),
+    - R sin alpha dot F_1_y & = |sum arrow(M)|_z quad,
+  )
+$
+
+$
+  cases(
+    mu_2 sqrt(F^2_2_x + F^2_2_y) - N_1 cos alpha + F_1_z - m g & = 0,
+    cos alpha dot F_1_y + F_2_y & =0,
+    cos alpha dot F_1_x + sin alpha dot F_1_z + F_2_x & = 0,
+    ,
+    N_1 sin alpha + F_1_x + F_2_x & = m a_x,
+    (1-cos alpha)F_1_y & = m a_y,
+    - R sin alpha dot F_1_y & = |sum arrow(M)|_z,
+  )
+$
+
+Рассмотрим связь $a_y$ и $|sum arrow(M)|_z$ через уравнения в последних двух строках:
+
+$arrow(a) = arrow(theta) times (arrow(theta) times arrow(r_(о б)))$
+- $arrow(theta)$ -- скорость изменения оси вращения мяча $|arrow(theta)|_z = +/\ theta => |arrow(theta)|^2_z = theta^2$
+- $arrow(r_(о б))$ -- вектор из центра вращения в мяч
+$
+  cases(
+    |arrow(theta) times arrow(r_(о б))|_x = 0 dot 0 - |arrow(theta)|_z dot r_(о б_y) & = - |arrow(theta)|_z r_(о б_y),
+    |arrow(theta) times arrow(r_(о б))|_y = |arrow(theta)|_z dot r_(о б_x) - 0 dot 0 & = |arrow(theta)|_z r_(о б_x),
+    |arrow(theta) times arrow(r_(о б))|_z = 0 dot r_(о б_y) - 0 dot r_(о б_x) & =0,
+  )
+$
+$
+  cases(
+    a_x = 0 dot 0 - |arrow(theta)|_z dot |arrow(theta)|_z r_(о б_x) & = - theta^2 r_(о б_x),
+    a_y = |arrow(theta)|_z dot (- |arrow(theta)|_z r_(о б_y)) - 0 dot 0 & = - theta^2 r_(о б_y),
+    a_z = 0 dot |arrow(theta)|_z r_(о б_x) - 0 dot (-|arrow(theta)|_z r_(о б_y)) & = 0,
+  ) quad <=> quad arrow(a) = - theta^2 arrow(r_(о б))
+$
+
+#pagebreak()
+$
+  cases(
+    m a_y dot R sin alpha = - |sum arrow(M)|_z (1 - cos alpha),
+    a_y = -theta^2 dot r_(о б_y),
+    |sum arrow(M)|_z = |arrow(theta)|_z dot J omega,
+    J = 2/5 m R^2
+  ) quad =>
+$
+$
+  => quad
+  m (-theta^2 dot r_(о б_y)) R sin alpha = - (|arrow(theta)|_z (2/5 m R^2) omega) (1 - cos alpha)
+  quad =>
+$
+$
+  => quad
+  |arrow(theta)|_z dot r_(о б_y) = omega dot (2 (1 - cos alpha))/ (5 sin alpha) R
+$
