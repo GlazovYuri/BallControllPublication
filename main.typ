@@ -1,6 +1,5 @@
-// #import "schemes/forces.typ": iso-scheme
-
-// #iso-scheme()
+#import "schemes/forces.typ": iso-scheme, scheme_xy, scheme_xz, scheme_yz
+#import "schemes/robot_movement.typ": stable_case
 
 = Физическая модель
 
@@ -11,12 +10,15 @@
 #align(center)[
   #pad(left: 0.5cm, right: 0.5cm)[
     #grid(
-      columns: 2,
+      columns: 3,
       gutter: 0.5cm,
       figure(
         image("images/robot_with_ball_1.jpeg"),
         caption: [Мяч в захвате, вид со стороны],
       ),
+      scale(40%, reflow: true)[
+        #iso-scheme()
+      ],
       figure(
         image("images/robot_with_ball_2.jpeg"),
         caption: [Мяч в захвате, вид сбоку],
@@ -50,20 +52,20 @@ $ |F_(т р 2)| = |N_2| mu_2 $
 
 
 #align(center)[
-  #pad(left: 0.5cm, right: 0.5cm)[
+  #pad(left: -2cm, right: -2cm)[
     #grid(
       columns: 3,
       gutter: 0.5cm,
       figure(
-        image("schemes/scheme_xy.jpeg"),
+        scheme_xy(),
         caption: [Проекция на плоскость XY],
       ),
       figure(
-        image("schemes/scheme_xz.jpeg"),
+        scheme_xz(),
         caption: [Проекция на плоскость XZ],
       ),
       figure(
-        image("schemes/scheme_yz.jpeg"),
+        scheme_yz(),
         caption: [Проекция на плоскость YZ],
       ),
     )
@@ -178,12 +180,13 @@ $
       columns: 1,
       gutter: 0.5cm,
       figure(
-        image("schemes/stable_case.jpeg"),
-        caption: [Пример вращения робота вокруг неподвижного центра в "стационарного случая"],
+        stable_case(),
+        caption: [Пример вращения робота вокруг неподвижного центра в "стационарном случае"],
       ),
     )
   ]
 ]
+
 
 Заметим, что в стационарном случае:
 
@@ -244,6 +247,13 @@ $
 $
 
 Рассмотрим связь $a_y$ и $|sum arrow(M)|_z$ через уравнения в последних двух строках:
+
+$
+  cases(
+    (1-cos alpha)F_1_y & = m a_y,
+    - R sin alpha dot F_1_y & = |sum arrow(M)|_z,
+  ) quad => quad (m a_y) / (1-cos alpha) = F_1_y = (|sum arrow(M)|_z) / (- R sin alpha)
+$
 
 $arrow(a) = arrow(theta) times (arrow(theta) times arrow(r_(о б)))$
 - $arrow(theta)$ -- скорость изменения оси вращения мяча $|arrow(theta)|_z = +/\ theta => |arrow(theta)|^2_z = theta^2$
